@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lebanese Student Job</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      text-align: center;
+      background-color: #d6ecff;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2c3e50;
+      padding: 15px 25px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-right a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    /* USER ICON */
+    .user-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    #userName {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* HERO */
+    .hero {
+      background-image: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=60");
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin: 0;
+      animation: slideDown 1.5s ease;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+      animation: fadeInText 2.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* JOBS */
+    .jobs-section {
+      margin-top: 40px;
+    }
+
+    .job-card {
+      display: inline-block;
+      width: 250px;
+      margin: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .job-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer-left a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* LOGIN BOX */
+    .login-box {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+      z-index: 2000;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px;
+    }
+
+    .login-box button {
+      width: 95%;
+      padding: 10px;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">Lebanese Student Job</div>
+
+    <div class="nav-right">
+      <a href="jobs.html">New Job</a>
+      <a href="add.html">Add Your Job</a>
+
+      <!-- USER ICON (ADDED) -->
+      <img class="user-icon"
+        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+        onclick="openLogin()">
+
+      <div id="userName"></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Find Student Jobs in Lebanon 🇱🇧</h1>
+      <p>Helping students discover careers, majors & opportunities</p>
+    </div>
+  </div>
+
+  <!-- JOBS (NO CHANGE) -->
+  <div class="jobs-section">
+
+    <div class="job-card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60">
+      <div class="info">
+        <b>Computer Science</b><br>
+        University: 80%<br>
+        Salary: $800 - $2500<br>
+        Duration: 3-4 years
+      </div>
+    </div>
+
+    <div class="job-card">
+      <img src="./img3/im2.jpg">
+      <div class="info">
+        <b>Physical Therapy</b><br>
+        University: 70%<br>
+        Salary: $500 - $1500<br>
+        Duration: 3-4 years
+      </div>
+    </div>
+
+    <div class="job-card">
+      <img src="./ima3/ima2.jpg">
+      <div class="info">
+        <b>Chemical Engineering</b><br>
+        University: 60%<br>
+        Salary: $700 - $2200<br>
+        Duration: 4-5 years
+      </div>
+    </div>
+
+    
+
+  </div>
+
+  <!-- LOGIN BOX -->
+  <div class="login-box" id="loginBox">
+
+    <h3>Login</h3>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="phone" placeholder="Phone">
+    <input id="age" placeholder="Age">
+
+    <button onclick="saveUser()">Submit</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <a href="https://instagram.com">Instagram</a>
+      <a href="https://facebook.com">Facebook</a>
+      <a href="https://wa.me/81927220">WhatsApp</a>
+    </div>
+
+    <div class="footer-right">
+      WhatsApp 81 927 220
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function openLogin() {
+      document.getElementById("loginBox").style.display = "block";
+    }
+
+    function saveUser() {
+      let name = document.getElementById("name").value;
+
+      if(name) {
+        document.getElementById("userName").innerText = "👤 " + name;
+        document.getElementById("loginBox").style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

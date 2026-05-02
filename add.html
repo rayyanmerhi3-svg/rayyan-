@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Job</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background-color: #d6ecff;
+      text-align: center;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2c3e50;
+      padding: 15px 25px;
+      color: white;
+    }
+
+    .nav-right a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+    }
+
+    /* FORM */
+    .form-container {
+      background: white;
+      width: 300px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      border: none;
+      background: #2c3e50;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a252f;
+    }
+
+    /* RESULTS */
+    .results {
+      display: none;
+      background: white;
+      width: 320px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+
+    .results img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div><b>Lebanese Student Jobs</b></div>
+    <div class="nav-right">
+      <a href="#">Home</a>
+      <a href="#">Jobs</a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-container" id="formBox">
+    <h2>Add Your Job</h2>
+
+    <input id="job" placeholder="Job Title">
+    <input id="location" placeholder="Where do you live">
+
+    <button onclick="showResults()">Submit</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="resultsBox">
+    <h2 id="title"></h2>
+
+    <p id="places"></p>
+    <p id="phones"></p>
+
+    <img id="img1">
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function showResults() {
+      let job = document.getElementById("job").value.toLowerCase();
+
+      if (!job) {
+        alert("Enter job!");
+        return;
+      }
+
+      // hide form
+      document.getElementById("formBox").style.display = "none";
+
+      // show results
+      document.getElementById("resultsBox").style.display = "block";
+
+      document.getElementById("title").innerText = job + " Jobs";
+
+      if (job.includes("computer")) {
+        document.getElementById("places").innerText = "📍 Beirut, Jounieh, Tripoli";
+        document.getElementById("phones").innerText = "📞 70 123 456 - 81 555 222";
+        document.getElementById("img1").src = "https://images.unsplash.com/photo-1518770660439-4636190af475";
+      }
+      else if (job.includes("design")) {
+        document.getElementById("places").innerText = "📍 Beirut, Saida";
+        document.getElementById("phones").innerText = "📞 03 999 888 - 71 222 111";
+        document.getElementById("img1").src = "https://images.unsplash.com/photo-1526498460520-4c246339dccb";
+      }
+      else {
+        document.getElementById("places").innerText = "📍 All Lebanon";
+        document.getElementById("phones").innerText = "📞 70 000 000";
+        document.getElementById("img1").src = "https://images.unsplash.com/photo-1501785888041-af3ef285b470";
+      }
+    }
+  </script>
+
+</body>
+</html>

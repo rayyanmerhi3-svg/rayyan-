@@ -1,0 +1,313 @@
+
+<html>
+<head>
+<title>Jobs Page</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background-color: #d6ecff;
+  text-align: center;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2c3e50;
+  padding: 15px 25px;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-right a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+/* USER */
+.user-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#userName {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search-box {
+  margin: 20px;
+}
+
+.search-box input {
+  width: 60%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* JOBS */
+.jobs-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.job-card {
+  width: 260px;
+  margin: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+  text-align: left;
+  transition: 0.3s;
+}
+
+.job-card:hover {
+  transform: scale(1.03);
+}
+
+.job-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.tags {
+  margin-top: 5px;
+  font-size: 12px;
+  color: gray;
+}
+
+.apply-btn {
+  display: block;
+  text-align: center;
+  background: #2c3e50;
+  color: white;
+  padding: 8px;
+  margin: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.apply-btn:hover {
+  background: #1a252f;
+}
+
+/* LOGIN BOX */
+.login-box {
+  display: none;
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 20px;
+  width: 280px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  z-index: 2000;
+}
+
+.login-box input {
+  width: 90%;
+  padding: 8px;
+  margin: 5px;
+}
+
+.login-box button {
+  width: 95%;
+  padding: 10px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #2c3e50;
+  color: white;
+  padding: 15px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-left a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-left a:hover {
+  text-decoration: underline;
+}
+
+.footer-right {
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div><b>Lebanese Student Jobs</b></div>
+
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="add.html">Add Job</a>
+
+    <img class="user-icon" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" onclick="openLogin()">
+
+    <div id="userName"></div>
+  </div>
+</div>
+
+<div class="search-box">
+  <input type="text" id="searchInput" onkeyup="searchJobs()" placeholder="Search for jobs...">
+</div>
+
+<div class="jobs-section">
+
+  <div class="job-card">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60">
+    <div class="info">
+      <b>Computer Science</b>
+      <div class="tags">#Tech #Programming</div>
+      University: 80%<br>
+      Salary: $800 - $2500<br>
+      Duration: 3-4 years
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+
+  <div class="job-card">
+    <img src="./img3/im2.jpg">
+    <div class="info">
+      <b>Physical Therapy</b>
+      <div class="tags">#Medical #Health</div>
+      University: 70%<br>
+      Salary: $500 - $1500<br>
+      Duration: 3-4 years
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+
+  <div class="job-card">
+    <img src="./ima3/ima2.jpg">
+    <div class="info">
+      <b>Chemical Engineering</b>
+      <div class="tags">#Engineering #Science</div>
+      Salary: $700 - $2200
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+
+  <div class="job-card">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=60">
+    <div class="info">
+      <b>Tourism & Hospitality</b>
+      <div class="tags">#Travel #Hotels</div>
+      Salary: $400 - $1200
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+
+  <div class="job-card">
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=60">
+    <div class="info">
+      <b>Business Administration</b>
+      <div class="tags">#Business #Management</div>
+      Salary: $600 - $2000
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+
+  <div class="job-card">
+    <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=600&q=60">
+    <div class="info">
+      <b>Graphic Design</b>
+      <div class="tags">#Design #Creative</div>
+      Salary: $500 - $1800
+    </div>
+    <a class="apply-btn" href="#">Apply Now</a>
+  </div>
+   <div class="job-card"> <img src="./image1/im9.jpg"> <div class="info"> <b>Pilot</b> <div class="tags">#Aviation #Travel</div> Salary: $2000 - $8000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Architect</b> <div class="tags">#Design #Buildings</div> Salary: $1000 - $4000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="./image1/im7.jpg"> <div class="info"> <b>Electric Engineer</b> <div class="tags">#Engineering #Electricity</div> Salary: $900 - $3500 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="./image1/im8.jpg"> <div class="info"> <b>Chef</b> <div class="tags">#Food #Cooking</div> Salary: $500 - $2500 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Marketing</b> <div class="tags">#Business #Sales</div> Salary: $700 - $3000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Dentist</b> <div class="tags">#Medical #Teeth</div> Salary: $1500 - $6000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Business</b> <div class="tags">#Management #Finance</div> Salary: $800 - $5000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Teacher</b> <div class="tags">#Education #School</div> Salary: $400 - $2000 </div> <a class="apply-btn" href="#">Apply Now</a> </div> <div class="job-card"> <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=60"> <div class="info"> <b>Nurse</b> <div class="tags">#Medical #Care</div> Salary: $600 - $2500 </div>
+
+</div>
+
+<div class="login-box" id="loginBox">
+  <h3>Login</h3>
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="age" placeholder="Age">
+  <button onclick="saveUser()">Login</button>
+</div>
+
+<!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <a href="https://instagram.com">Instagram</a>
+      <a href="https://facebook.com">Facebook</a>
+      <a href="https://wa.me/81927220">WhatsApp</a>
+    </div>
+
+    <div class="footer-right">
+      WhatsApp 81 927 220
+    </div>
+  </div>
+
+<script>
+function openLogin() {
+  document.getElementById("loginBox").style.display = "block";
+}
+
+function saveUser() {
+  let name = document.getElementById("name").value;
+  if(name) {
+    document.getElementById("userName").innerText = "👤 " + name;
+    document.getElementById("loginBox").style.display = "none";
+  }
+}
+
+function searchJobs() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.getElementsByClassName("job-card");
+
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    cards[i].style.display = text.includes(input) ? "inline-block" : "none";
+  }
+}
+</script>
+
+</body>
+</html>
